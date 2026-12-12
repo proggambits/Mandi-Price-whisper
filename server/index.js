@@ -2,6 +2,7 @@ require("dotenv").config();
 const express = require("express");
 const cors = require("cors");
 const fs = require("fs");
+const os = require("os");
 const path = require("path");
 const aiRoutes = require("./routes/ai");
 const agmarknetRoutes = require("./routes/agmarknet");
@@ -11,7 +12,9 @@ app.use(cors());
 app.use(express.json({ limit: "10mb" })); // crop photos arrive as base64
 app.use(express.static(path.join(__dirname, "../client"))); // one server serves UI + API
 
-const DB_PATH = path.join(__dirname, "db.json");
+const DB_PATH = process.env.VERCEL
+  ? path.join(os.tmpdir(), "db.json")
+  : path.join(__dirname, "db.json");
 const MANDIS = JSON.parse(fs.readFileSync(path.join(__dirname, "data/mandis.json"), "utf-8"));
 
 const DEFAULT_DB = {
@@ -117,5 +120,9 @@ app.get("/api/mandis", (req, res) => {
 app.use("/api/ai", aiRoutes);
 app.use("/api/agmarknet", agmarknetRoutes);
 
-const PORT = process.env.PORT || 5000;
-app.listen(PORT, () => console.log("Mandi server running on port " + PORT));
+if (!process.env.VERCEL) {
+  const PORT = process.env.PORT || 5000;
+  app.listen(PORT, () => console.log("Mandi server running on port " + PORT));
+}
+
+module.exports = app;
