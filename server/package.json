@@ -1,15 +1,23 @@
 {
-  "name": "Mandi-Price-whisper",
+  "name": "server",
   "version": "1.0.0",
   "main": "index.js",
+  "type": "commonjs",
   "scripts": {
     "start": "node index.js",
     "dev": "node --watch index.js"
   },
   "dependencies": {
+<<<<<<< HEAD
     "@google/genai": "^3.9.0",
     "cors": "^2.8.6",
     "dotenv": "^16.6.1",
     "express": "^5.3.0"
+=======
+    "@google/genai": "^1.52.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2"
+>>>>>>> 0049cf0b33cd2af705f4a30870af831bdebf9fdb
   }
 }

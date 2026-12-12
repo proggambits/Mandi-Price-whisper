@@ -19,441 +19,535 @@
 </head>
 <body class="min-h-screen flex flex-col">
 
-  <!-- Header -->
-  <header class="bg-white border-b border-stone-200 sticky top-0 z-30">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6">
-      <div class="flex flex-wrap items-center justify-between gap-3 py-3">
-        <div class="flex items-center gap-2.5">
-          <div class="w-9 h-9 rounded-xl bg-emerald-700 text-white flex items-center justify-center shadow-sm">
-            <i data-lucide="sprout" class="w-5 h-5"></i>
+  <!-- ================= LOGIN SCREEN ================= -->
+  <div id="loginScreen" class="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-emerald-900 via-emerald-800 to-stone-900">
+    <div class="w-full max-w-md bg-white rounded-3xl shadow-2xl border border-stone-200 overflow-hidden">
+      <!-- Top Brand Banner -->
+      <div class="bg-emerald-700 px-6 py-6 text-white">
+        <div class="flex items-center justify-between gap-2 mb-4">
+          <div class="flex items-center gap-2.5">
+            <div class="w-10 h-10 rounded-xl bg-white/15 flex items-center justify-center">
+              <i data-lucide="sprout" class="w-6 h-6 text-emerald-200"></i>
+            </div>
+            <div>
+              <h1 class="text-lg font-extrabold leading-tight" data-i18n="appTitle">Mandi Price Whisperer</h1>
+              <p class="text-[11px] text-emerald-100" data-i18n="appSubtitle">APMC Advisory • Direct Trader Chat • Farmer Toolkit</p>
+            </div>
           </div>
-          <div>
-            <h1 class="text-base sm:text-lg font-bold text-stone-900 leading-tight" data-i18n="appTitle">Mandi Price Whisperer</h1>
-            <p class="text-xs text-stone-500 hidden sm:block" data-i18n="appSubtitle">APMC Advisory • Direct Trader Chat • Farmer Toolkit</p>
+          <!-- Language Switcher on Login -->
+          <div class="inline-flex items-center bg-emerald-900/50 rounded-lg p-0.5 border border-emerald-500/40">
+            <button type="button" data-lang="en" class="lang-btn px-2 py-1 text-[11px] font-semibold rounded-md bg-white text-emerald-800 shadow-sm">EN</button>
+            <button type="button" data-lang="hi" class="lang-btn px-2 py-1 text-[11px] font-semibold rounded-md text-emerald-100 hover:text-white">हिन्दी</button>
+            <button type="button" data-lang="kn" class="lang-btn px-2 py-1 text-[11px] font-semibold rounded-md text-emerald-100 hover:text-white">ಕನ್ನಡ</button>
           </div>
         </div>
-        <div class="inline-flex items-center bg-stone-100 rounded-lg p-1 border border-stone-200">
-          <button type="button" data-lang="en" class="lang-btn px-2.5 py-1 text-xs font-semibold rounded-md bg-white text-emerald-800 shadow-sm">EN</button>
-          <button type="button" data-lang="hi" class="lang-btn px-2.5 py-1 text-xs font-semibold rounded-md text-stone-600 hover:text-stone-900">हिन्दी</button>
-          <button type="button" data-lang="kn" class="lang-btn px-2.5 py-1 text-xs font-semibold rounded-md text-stone-600 hover:text-stone-900">ಕನ್ನಡ</button>
+        <h2 class="text-xl font-bold" data-i18n="loginHeading">Farmer Portal Sign In</h2>
+        <p class="text-xs text-emerald-100 mt-0.5" data-i18n="loginSubheading">Access live APMC rates, verified traders, and farm tools</p>
+      </div>
+
+      <!-- Login Form -->
+      <form id="loginForm" class="p-6 space-y-4">
+        <div id="loginError" class="hidden rounded-xl bg-rose-50 border border-rose-200 px-3.5 py-2.5 text-xs font-semibold text-rose-700"></div>
+
+        <div>
+          <label for="loginUsername" class="block text-xs font-bold uppercase text-stone-600 mb-1.5" data-i18n="labelUsername">Username</label>
+          <div class="relative">
+            <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-stone-400">
+              <i data-lucide="user" class="w-4 h-4"></i>
+            </span>
+            <input id="loginUsername" type="text" autocomplete="username" placeholder="Enter your username (e.g. ramesh)" required class="w-full rounded-xl border border-stone-300 bg-stone-50 pl-10 pr-3.5 py-2.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:bg-white" />
+          </div>
         </div>
-      </div>
 
-      <nav class="flex items-center gap-2 pb-2 overflow-x-auto">
-        <button type="button" data-tab="advisory" class="main-tab flex items-center gap-2 px-3.5 py-2 rounded-xl text-sm font-semibold whitespace-nowrap bg-emerald-700 text-white shadow-sm">
-          <i data-lucide="trending-up" class="w-4 h-4"></i><span data-i18n="tabAdvisory">Price Advisory</span>
-        </button>
-        <button type="button" data-tab="chat" class="main-tab flex items-center gap-2 px-3.5 py-2 rounded-xl text-sm font-semibold whitespace-nowrap text-stone-600 hover:bg-stone-100">
-          <i data-lucide="message-square" class="w-4 h-4"></i><span data-i18n="tabChat">Trader Chat</span>
-          <span id="pendingOfferBadge" class="px-1.5 py-0.5 text-[11px] font-bold rounded-full bg-amber-500 text-white">1</span>
-        </button>
-        <button type="button" data-tab="toolkit" class="main-tab flex items-center gap-2 px-3.5 py-2 rounded-xl text-sm font-semibold whitespace-nowrap text-stone-600 hover:bg-stone-100">
-          <i data-lucide="tractor" class="w-4 h-4"></i><span data-i18n="tabToolkit">Farmer Toolkit</span>
-        </button>
-      </nav>
-    </div>
-  </header>
+        <div>
+          <label for="loginPassword" class="block text-xs font-bold uppercase text-stone-600 mb-1.5" data-i18n="labelPassword">Password</label>
+          <div class="relative">
+            <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-stone-400">
+              <i data-lucide="lock" class="w-4 h-4"></i>
+            </span>
+            <input id="loginPassword" type="password" autocomplete="current-password" placeholder="Enter your password" required class="w-full rounded-xl border border-stone-300 bg-stone-50 pl-10 pr-10 py-2.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:bg-white" />
+            <button type="button" id="togglePasswordBtn" title="Show or hide password" class="absolute inset-y-0 right-0 pr-3 flex items-center text-stone-400 hover:text-stone-700">
+              <i id="passwordEyeIcon" data-lucide="eye" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
 
-  <!-- Minimized Active Call Banner -->
-  <div id="minimizedCallBar" class="hidden bg-emerald-800 text-white px-4 py-2.5 shadow-md sticky top-[104px] z-20">
-    <div class="max-w-7xl mx-auto flex items-center justify-between gap-3">
-      <div class="flex items-center gap-2.5 text-sm">
-        <span class="w-2.5 h-2.5 rounded-full bg-emerald-300 animate-pulse"></span>
-        <span id="miniCallName" class="font-bold">Suresh Agro Traders</span>
-        <span id="miniCallStatus" class="text-xs bg-emerald-900/70 px-2 py-0.5 rounded-full font-mono">00:00</span>
-      </div>
-      <div class="flex items-center gap-2">
-        <button type="button" id="expandCallBtn" class="px-3 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-xs font-semibold">Return to Call</button>
-        <button type="button" id="miniEndCallBtn" class="px-3 py-1 rounded-lg bg-rose-600 hover:bg-rose-700 text-xs font-bold">End</button>
-      </div>
+        <div class="flex items-center justify-between text-xs">
+          <label class="inline-flex items-center gap-2 text-stone-600 cursor-pointer">
+            <input id="rememberMeCheck" type="checkbox" checked class="rounded border-stone-300 text-emerald-700 focus:ring-emerald-600" />
+            <span data-i18n="rememberMe">Keep me signed in</span>
+          </label>
+          <button type="button" id="fillDemoLoginBtn" class="font-semibold text-emerald-700 hover:underline">Use Demo Login</button>
+        </div>
+
+        <button type="submit" class="w-full py-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-bold shadow-md flex items-center justify-center gap-2 transition">
+          <i data-lucide="log-in" class="w-4 h-4"></i>
+          <span data-i18n="btnSignIn">Sign In to Mandi Dashboard</span>
+        </button>
+
+        <div class="rounded-xl bg-stone-50 border border-stone-200 px-3.5 py-2.5 text-[11px] text-stone-500 flex items-center justify-between">
+          <span>Demo Account: <strong class="text-stone-700">ramesh</strong></span>
+          <span>Password: <strong class="text-stone-700">mandi123</strong></span>
+        </div>
+      </form>
     </div>
   </div>
 
-  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-5">
+  <!-- ================= MAIN APP SHELL (HIDDEN UNTIL LOGIN) ================= -->
+  <div id="appShell" class="hidden min-h-screen flex flex-col">
 
-    <!-- TAB 1: PRICE ADVISORY -->
-    <section id="panel-advisory" class="tab-panel active space-y-5">
-      <div class="bg-white rounded-2xl border border-stone-200 p-4 shadow-sm grid grid-cols-1 sm:grid-cols-3 gap-3.5">
-        <div>
-          <label for="cropSelect" class="block text-xs font-semibold uppercase text-stone-500 mb-1" data-i18n="labelCrop">Select Crop</label>
-          <select id="cropSelect" class="w-full rounded-xl border border-stone-300 bg-stone-50 px-3 py-2 text-sm font-medium">
-            <option value="tomato">Tomato (High Perishability)</option>
-            <option value="arecanut">Arecanut (Low Perishability)</option>
-            <option value="paddy">Paddy (Low Perishability)</option>
-            <option value="onion">Onion (Medium Perishability)</option>
-            <option value="chilli">Green Chilli (High Perishability)</option>
-          </select>
+    <!-- Header -->
+    <header class="bg-white border-b border-stone-200 sticky top-0 z-30">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 py-3">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-xl bg-emerald-700 text-white flex items-center justify-center shadow-sm">
+              <i data-lucide="sprout" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h1 class="text-base sm:text-lg font-bold text-stone-900 leading-tight" data-i18n="appTitle">Mandi Price Whisperer</h1>
+              <p class="text-xs text-stone-500 hidden sm:block" data-i18n="appSubtitle">APMC Advisory • Direct Trader Chat • Farmer Toolkit</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2.5">
+            <!-- Language Switcher -->
+            <div class="inline-flex items-center bg-stone-100 rounded-lg p-1 border border-stone-200">
+              <button type="button" data-lang="en" class="lang-btn px-2.5 py-1 text-xs font-semibold rounded-md bg-white text-emerald-800 shadow-sm">EN</button>
+              <button type="button" data-lang="hi" class="lang-btn px-2.5 py-1 text-xs font-semibold rounded-md text-stone-600 hover:text-stone-900">हिन्दी</button>
+              <button type="button" data-lang="kn" class="lang-btn px-2.5 py-1 text-xs font-semibold rounded-md text-stone-600 hover:text-stone-900">ಕನ್ನಡ</button>
+            </div>
+
+            <!-- Logged-In User Pill & Logout -->
+            <div class="flex items-center gap-2 pl-2 border-l border-stone-200">
+              <div class="hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs font-semibold">
+                <i data-lucide="user-check" class="w-3.5 h-3.5 text-emerald-700"></i>
+                <span id="loggedInUserLabel">Ramesh</span>
+              </div>
+              <button type="button" id="logoutBtn" title="Sign Out" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-stone-300 bg-white hover:bg-rose-50 hover:text-rose-700 hover:border-rose-200 text-stone-700 text-xs font-semibold transition">
+                <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+                <span data-i18n="btnLogout">Logout</span>
+              </button>
+            </div>
+          </div>
         </div>
-        <div>
-          <label for="districtSelect" class="block text-xs font-semibold uppercase text-stone-500 mb-1" data-i18n="labelMandi">APMC Mandi</label>
-          <select id="districtSelect" class="w-full rounded-xl border border-stone-300 bg-stone-50 px-3 py-2 text-sm font-medium">
-            <option value="shivamogga">Shivamogga APMC</option>
-            <option value="davanagere">Davanagere APMC</option>
-            <option value="udupi">Udupi APMC</option>
-            <option value="hubballi">Hubballi APMC</option>
-            <option value="mysuru">Mysuru APMC</option>
-          </select>
+
+        <nav class="flex items-center gap-2 pb-2 overflow-x-auto">
+          <button type="button" data-tab="advisory" class="main-tab flex items-center gap-2 px-3.5 py-2 rounded-xl text-sm font-semibold whitespace-nowrap bg-emerald-700 text-white shadow-sm">
+            <i data-lucide="trending-up" class="w-4 h-4"></i><span data-i18n="tabAdvisory">Price Advisory</span>
+          </button>
+          <button type="button" data-tab="chat" class="main-tab flex items-center gap-2 px-3.5 py-2 rounded-xl text-sm font-semibold whitespace-nowrap text-stone-600 hover:bg-stone-100">
+            <i data-lucide="message-square" class="w-4 h-4"></i><span data-i18n="tabChat">Trader Chat</span>
+            <span id="pendingOfferBadge" class="px-1.5 py-0.5 text-[11px] font-bold rounded-full bg-amber-500 text-white">1</span>
+          </button>
+          <button type="button" data-tab="toolkit" class="main-tab flex items-center gap-2 px-3.5 py-2 rounded-xl text-sm font-semibold whitespace-nowrap text-stone-600 hover:bg-stone-100">
+            <i data-lucide="tractor" class="w-4 h-4"></i><span data-i18n="tabToolkit">Farmer Toolkit</span>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Minimized Active Call Banner -->
+    <div id="minimizedCallBar" class="hidden bg-emerald-800 text-white px-4 py-2.5 shadow-md sticky top-[104px] z-20">
+      <div class="max-w-7xl mx-auto flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5 text-sm">
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-300 animate-pulse"></span>
+          <span id="miniCallName" class="font-bold">Suresh Agro Traders</span>
+          <span id="miniCallStatus" class="text-xs bg-emerald-900/70 px-2 py-0.5 rounded-full font-mono">00:00</span>
         </div>
-        <div>
-          <label for="lotQtyInput" class="block text-xs font-semibold uppercase text-stone-500 mb-1" data-i18n="labelLotQty">Harvest Lot (Quintals)</label>
-          <input id="lotQtyInput" type="number" min="1" max="500" value="10" class="w-full rounded-xl border border-stone-300 bg-stone-50 px-3 py-2 text-sm font-semibold" />
+        <div class="flex items-center gap-2">
+          <button type="button" id="expandCallBtn" class="px-3 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-xs font-semibold">Return to Call</button>
+          <button type="button" id="miniEndCallBtn" class="px-3 py-1 rounded-lg bg-rose-600 hover:bg-rose-700 text-xs font-bold">End</button>
         </div>
       </div>
+    </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-        <!-- Verdict Card -->
-        <div class="lg:col-span-5 bg-white rounded-2xl border border-stone-200 p-5 shadow-sm flex flex-col justify-between">
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-5">
+
+      <!-- TAB 1: PRICE ADVISORY -->
+      <section id="panel-advisory" class="tab-panel active space-y-5">
+        <div class="bg-white rounded-2xl border border-stone-200 p-4 shadow-sm grid grid-cols-1 sm:grid-cols-3 gap-3.5">
           <div>
-            <div class="flex items-center justify-between mb-3">
-              <span id="verdictBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase bg-emerald-100 text-emerald-800">
-                <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i><span id="verdictBadgeText">SELL NOW</span>
-              </span>
-              <span id="perishabilityTag" class="text-xs font-medium px-2.5 py-1 rounded-full bg-stone-100 text-stone-600">High Perishability</span>
-            </div>
-            <div class="flex items-baseline gap-2 mb-1">
-              <span id="modalPriceDisplay" class="text-3xl font-extrabold text-stone-900">₹2,150</span>
-              <span class="text-sm text-stone-500">/ quintal</span>
-            </div>
-            <div class="flex flex-wrap items-center gap-2 text-xs mb-4">
-              <span id="trendDeltaBadge" class="font-semibold px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700">+5.4% vs 7d ago</span>
-              <span id="lotValueText" class="text-stone-500 font-medium">Est. Lot Value: ₹21,500</span>
-            </div>
-            <div class="rounded-xl bg-stone-50 border border-stone-200 p-3.5 mb-4">
-              <div class="flex items-center justify-between mb-1">
-                <span id="advisorSourceLabel" class="text-[11px] font-bold uppercase text-emerald-700">Rule-Based Mandi Advisory</span>
-                <span id="activeLangTag" class="text-[11px] text-stone-400">English</span>
-              </div>
-              <p id="verdictReason" class="text-sm text-stone-700 leading-relaxed"></p>
-            </div>
+            <label for="cropSelect" class="block text-xs font-semibold uppercase text-stone-500 mb-1" data-i18n="labelCrop">Select Crop</label>
+            <select id="cropSelect" class="w-full rounded-xl border border-stone-300 bg-stone-50 px-3 py-2 text-sm font-medium">
+              <option value="tomato">Tomato (High Perishability)</option>
+              <option value="arecanut">Arecanut (Low Perishability)</option>
+              <option value="paddy">Paddy (Low Perishability)</option>
+              <option value="onion">Onion (Medium Perishability)</option>
+              <option value="chilli">Green Chilli (High Perishability)</option>
+            </select>
           </div>
-
-          <div class="space-y-2.5">
-            <div class="grid grid-cols-2 gap-2.5">
-              <button type="button" id="listenAdviceBtn" class="flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl border border-stone-300 bg-white text-sm font-semibold hover:bg-stone-50">
-                <i data-lucide="volume-2" class="w-4 h-4 text-emerald-700"></i><span id="listenBtnLabel" data-i18n="btnListen">Listen</span>
-              </button>
-              <button type="button" id="askGeminiBtn" class="flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl bg-emerald-700 text-white text-sm font-semibold hover:bg-emerald-800">
-                <i data-lucide="sparkles" class="w-4 h-4"></i><span data-i18n="btnAskAI">Ask Gemini AI</span>
-              </button>
-            </div>
-            <button type="button" id="offerToTradersBtn" class="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-sm font-bold">
-              <i data-lucide="send" class="w-4 h-4"></i><span data-i18n="btnOfferTraders">Offer Lot to Verified Traders</span>
-            </button>
+          <div>
+            <label for="districtSelect" class="block text-xs font-semibold uppercase text-stone-500 mb-1" data-i18n="labelMandi">APMC Mandi</label>
+            <select id="districtSelect" class="w-full rounded-xl border border-stone-300 bg-stone-50 px-3 py-2 text-sm font-medium">
+              <option value="shivamogga">Shivamogga APMC</option>
+              <option value="davanagere">Davanagere APMC</option>
+              <option value="udupi">Udupi APMC</option>
+              <option value="hubballi">Hubballi APMC</option>
+              <option value="mysuru">Mysuru APMC</option>
+            </select>
           </div>
-        </div>
-
-        <!-- Chart Card -->
-        <div class="lg:col-span-7 bg-white rounded-2xl border border-stone-200 p-5 shadow-sm">
-          <div class="flex items-center justify-between mb-4">
-            <div>
-              <h2 class="text-base font-bold text-stone-900" id="chartTitle">Agmarknet APMC Price Trend</h2>
-              <p class="text-xs text-stone-500">Daily modal price (₹/quintal)</p>
-            </div>
-            <div class="inline-flex bg-stone-100 rounded-lg p-0.5 border border-stone-200">
-              <button type="button" data-range="7" class="range-btn px-2.5 py-1 text-xs font-semibold rounded-md text-stone-600">7D</button>
-              <button type="button" data-range="14" class="range-btn px-2.5 py-1 text-xs font-semibold rounded-md bg-white text-emerald-800 shadow-sm">14D</button>
-            </div>
-          </div>
-          <div class="grid grid-cols-3 gap-2.5 mb-4">
-            <div class="rounded-xl bg-stone-50 border border-stone-200 px-3 py-2"><div class="text-[11px] text-stone-500">Period Low</div><div id="statLow" class="text-sm font-bold">₹1,840</div></div>
-            <div class="rounded-xl bg-emerald-50 border border-emerald-200 px-3 py-2"><div class="text-[11px] text-emerald-700">Period Avg</div><div id="statAvg" class="text-sm font-bold text-emerald-900">₹2,025</div></div>
-            <div class="rounded-xl bg-stone-50 border border-stone-200 px-3 py-2"><div class="text-[11px] text-stone-500">Period High</div><div id="statHigh" class="text-sm font-bold">₹2,150</div></div>
-          </div>
-          <div class="relative h-64 w-full"><canvas id="priceChart"></canvas></div>
-        </div>
-      </div>
-
-      <!-- Nearby Mandi Arbitrage -->
-      <div class="bg-white rounded-2xl border border-stone-200 p-5 shadow-sm">
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-          <h2 class="text-base font-bold text-stone-900" data-i18n="arbitrageTitle">Nearby Mandi Arbitrage (Net Profit After Transport)</h2>
-          <span id="arbitrageLotChip" class="text-xs font-semibold px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200">For 10 qtl lot</span>
-        </div>
-        <div class="overflow-x-auto">
-          <table class="w-full text-left border-collapse text-sm">
-            <thead>
-              <tr class="border-b border-stone-200 text-[11px] font-bold uppercase text-stone-500">
-                <th class="py-2 pr-4">APMC Mandi</th><th class="py-2 px-3">Distance</th><th class="py-2 px-3">Modal Price</th><th class="py-2 px-3">Transport/qtl</th><th class="py-2 px-3">Net Price/qtl</th><th class="py-2 pl-3 text-right">Net Gain vs Local</th>
-              </tr>
-            </thead>
-            <tbody id="arbitrageTableBody" class="divide-y divide-stone-100"></tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- TAB 2: TRADER CHAT, CALLING & MAPS -->
-    <section id="panel-chat" class="tab-panel">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-        <div class="lg:col-span-4 bg-white rounded-2xl border border-stone-200 shadow-sm overflow-hidden flex flex-col">
-          <div class="p-4 border-b border-stone-200 bg-stone-50 flex items-center justify-between">
-            <div>
-              <h2 class="text-sm font-bold text-stone-900">Verified APMC Traders</h2>
-              <p class="text-xs text-stone-500">Chat, calls &amp; yard maps — 0% fee</p>
-            </div>
-            <button type="button" id="simulateIncomingCallBtn" title="Test an incoming trader call" class="px-2.5 py-1.5 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 text-[11px] font-bold flex items-center gap-1">
-              <i data-lucide="phone-incoming" class="w-3.5 h-3.5"></i>Demo Call
-            </button>
-          </div>
-          <div id="traderList" class="divide-y divide-stone-100"></div>
-        </div>
-
-        <div class="lg:col-span-8 bg-white rounded-2xl border border-stone-200 shadow-sm flex flex-col min-h-[540px]">
-          <div class="p-4 border-b border-stone-200 flex flex-wrap items-center justify-between gap-3">
-            <div class="flex items-center gap-3 min-w-0">
-              <div class="relative shrink-0">
-                <div id="activeTraderAvatar" class="w-10 h-10 rounded-full bg-emerald-100 text-emerald-800 font-bold flex items-center justify-center text-sm">SA</div>
-                <span class="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-emerald-500 ring-2 ring-white"></span>
-              </div>
-              <div class="min-w-0">
-                <div class="flex items-center gap-2">
-                  <h3 id="activeTraderName" class="text-sm font-bold text-stone-900 truncate">Suresh Agro Traders</h3>
-                  <span id="activeTraderRating" class="text-xs font-semibold px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200 shrink-0">4.8 ★</span>
-                </div>
-                <p id="activeTraderMeta" class="text-xs text-stone-500 truncate">Shivamogga APMC • +91 98450 11223</p>
-              </div>
-            </div>
-
-            <!-- Map, Call & Broadcast Actions -->
-            <div class="flex items-center gap-1.5 flex-wrap">
-              <button type="button" id="openTraderMapBtn" title="View Trader Location on Google Maps" class="p-2 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 flex items-center gap-1.5 text-xs font-semibold px-3">
-                <i data-lucide="map-pin" class="w-4 h-4"></i><span>Map</span>
-              </button>
-              <button type="button" id="voiceCallBtn" title="In-App Voice Call" class="p-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white shadow-sm flex items-center gap-1.5 text-xs font-semibold px-3">
-                <i data-lucide="phone" class="w-4 h-4"></i><span class="hidden sm:inline">Call</span>
-              </button>
-              <button type="button" id="videoCallBtn" title="In-App Video Call" class="p-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 border border-stone-200">
-                <i data-lucide="video" class="w-4 h-4"></i>
-              </button>
-              <a id="directDialLink" href="tel:+919845011223" title="Direct Mobile SIM Call (Offline Fallback)" class="p-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 border border-stone-200">
-                <i data-lucide="smartphone" class="w-4 h-4"></i>
-              </a>
-              <button type="button" id="toggleBroadcastBtn" class="px-3 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs font-semibold border border-emerald-200">Broadcast Lot</button>
-            </div>
-          </div>
-
-          <!-- Compact Trader Address Strip -->
-          <div class="px-4 py-2 bg-stone-50 border-b border-stone-200 flex flex-wrap items-center justify-between gap-2 text-xs">
-            <div class="flex items-center gap-1.5 text-stone-600 min-w-0">
-              <i data-lucide="navigation" class="w-3.5 h-3.5 text-emerald-700 shrink-0"></i>
-              <span id="activeTraderAddressBar" class="truncate">Shop #14, Marketyard APMC, Vinoba Nagara, Shivamogga, Karnataka 577204</span>
-            </div>
-            <button type="button" id="inlineDirectionsBtn" class="text-emerald-700 hover:underline font-semibold shrink-0">View Map &amp; Directions →</button>
-          </div>
-
-          <div id="broadcastBar" class="hidden p-3 bg-amber-50 border-b border-amber-200">
-            <form id="broadcastForm" class="grid grid-cols-1 sm:grid-cols-4 gap-2 items-end">
-              <div><label class="block text-[11px] font-semibold text-amber-900">Crop</label><input id="broadcastCrop" type="text" value="Grade-A Tomato" required class="w-full rounded-lg border border-amber-300 px-2 py-1 text-xs" /></div>
-              <div><label class="block text-[11px] font-semibold text-amber-900">Qty (qtl)</label><input id="broadcastQty" type="number" min="1" value="10" required class="w-full rounded-lg border border-amber-300 px-2 py-1 text-xs" /></div>
-              <div><label class="block text-[11px] font-semibold text-amber-900">Ask (₹/qtl)</label><input id="broadcastPrice" type="number" min="100" value="2150" required class="w-full rounded-lg border border-amber-300 px-2 py-1 text-xs" /></div>
-              <button type="submit" class="px-3 py-1.5 rounded-lg bg-emerald-700 text-white text-xs font-bold">Post Lot</button>
-            </form>
-          </div>
-
-          <div id="chatMessages" class="flex-1 p-4 space-y-3 overflow-y-auto bg-stone-50 max-h-[380px]"></div>
-
-          <form id="chatForm" class="p-3 border-t border-stone-200 flex gap-2">
-            <button type="button" id="shareLocationBtn" title="Share Farm Pickup Location Pin" class="px-3 py-2 rounded-xl border border-stone-300 bg-stone-50 hover:bg-stone-100 text-stone-700 flex items-center justify-center">
-              <i data-lucide="map-pin" class="w-4 h-4 text-emerald-700"></i>
-            </button>
-            <input id="chatInput" type="text" placeholder="Type a message or counter-offer..." autocomplete="off" class="flex-1 rounded-xl border border-stone-300 bg-stone-50 px-3 py-2 text-sm" />
-            <button type="submit" class="px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-semibold">Send</button>
-          </form>
-        </div>
-      </div>
-    </section>
-
-    <!-- TAB 3: FARMER TOOLKIT -->
-    <section id="panel-toolkit" class="tab-panel space-y-5">
-      <div class="flex flex-wrap gap-2 bg-white p-2 rounded-2xl border border-stone-200 shadow-sm">
-        <button type="button" data-tool="khata" class="tool-tab px-4 py-2 rounded-xl text-sm font-semibold bg-emerald-700 text-white">Kisan Khata (P&amp;L)</button>
-        <button type="button" data-tool="spraysafe" class="tool-tab px-4 py-2 rounded-xl text-sm font-semibold text-stone-600 hover:bg-stone-100">SpraySafe Weather</button>
-        <button type="button" data-tool="tractors" class="tool-tab px-4 py-2 rounded-xl text-sm font-semibold text-stone-600 hover:bg-stone-100">KisanTractor Pool</button>
-      </div>
-
-      <!-- Kisan Khata -->
-      <div id="tool-khata" class="toolkit-panel active space-y-5">
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <div class="bg-white rounded-2xl border border-stone-200 p-4 shadow-sm">
-            <div class="text-xs font-semibold text-stone-500">Expected Revenue</div>
-            <div id="khataRevenue" class="text-2xl font-extrabold mt-1">₹21,500</div>
-            <div id="khataRevenueMeta" class="text-xs text-stone-500 mt-1">10 qtl × ₹2,150/qtl</div>
-          </div>
-          <div class="bg-white rounded-2xl border border-stone-200 p-4 shadow-sm">
-            <div class="text-xs font-semibold text-stone-500">Total Expenses</div>
-            <div id="khataExpensesTotal" class="text-2xl font-extrabold mt-1">₹9,200</div>
-            <div id="khataExpenseCount" class="text-xs text-stone-500 mt-1">3 entries</div>
-          </div>
-          <div class="bg-emerald-50 rounded-2xl border border-emerald-200 p-4 shadow-sm">
-            <div class="text-xs font-semibold text-emerald-800">Live Net Profit</div>
-            <div id="khataNetProfit" class="text-2xl font-extrabold text-emerald-800 mt-1">₹12,300</div>
-            <div id="khataMargin" class="text-xs font-semibold text-emerald-700 mt-1">57.2% Net Margin</div>
+          <div>
+            <label for="lotQtyInput" class="block text-xs font-semibold uppercase text-stone-500 mb-1" data-i18n="labelLotQty">Harvest Lot (Quintals)</label>
+            <input id="lotQtyInput" type="number" min="1" max="500" value="10" class="w-full rounded-xl border border-stone-300 bg-stone-50 px-3 py-2 text-sm font-semibold" />
           </div>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-          <div class="lg:col-span-5 bg-white rounded-2xl border border-stone-200 p-5 shadow-sm">
-            <h3 class="text-base font-bold mb-3">Add Crop Expense</h3>
-            <form id="khataForm" class="space-y-3">
-              <div>
-                <label class="block text-xs font-semibold text-stone-600 mb-1">Category</label>
-                <input id="expenseCategory" type="text" placeholder="e.g. Fertilizer & Spray" required class="w-full rounded-xl border border-stone-300 bg-stone-50 px-3 py-2 text-sm" />
+          <!-- Verdict Card -->
+          <div class="lg:col-span-5 bg-white rounded-2xl border border-stone-200 p-5 shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span id="verdictBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase bg-emerald-100 text-emerald-800">
+                  <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i><span id="verdictBadgeText">SELL NOW</span>
+                </span>
+                <span id="perishabilityTag" class="text-xs font-medium px-2.5 py-1 rounded-full bg-stone-100 text-stone-600">High Perishability</span>
               </div>
-              <div>
-                <label class="block text-xs font-semibold text-stone-600 mb-1">Amount (₹)</label>
-                <input id="expenseAmount" type="number" min="1" placeholder="e.g. 1500" required class="w-full rounded-xl border border-stone-300 bg-stone-50 px-3 py-2 text-sm" />
+              <div class="flex items-baseline gap-2 mb-1">
+                <span id="modalPriceDisplay" class="text-3xl font-extrabold text-stone-900">₹2,150</span>
+                <span class="text-sm text-stone-500">/ quintal</span>
               </div>
-              <button type="submit" class="w-full py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-semibold">Add to Kisan Khata</button>
+              <div class="flex flex-wrap items-center gap-2 text-xs mb-4">
+                <span id="trendDeltaBadge" class="font-semibold px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700">+5.4% vs 7d ago</span>
+                <span id="lotValueText" class="text-stone-500 font-medium">Est. Lot Value: ₹21,500</span>
+              </div>
+              <div class="rounded-xl bg-stone-50 border border-stone-200 p-3.5 mb-4">
+                <div class="flex items-center justify-between mb-1">
+                  <span id="advisorSourceLabel" class="text-[11px] font-bold uppercase text-emerald-700">Rule-Based Mandi Advisory</span>
+                  <span id="activeLangTag" class="text-[11px] text-stone-400">English</span>
+                </div>
+                <p id="verdictReason" class="text-sm text-stone-700 leading-relaxed"></p>
+              </div>
+            </div>
+
+            <div class="space-y-2.5">
+              <div class="grid grid-cols-2 gap-2.5">
+                <button type="button" id="listenAdviceBtn" class="flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl border border-stone-300 bg-white text-sm font-semibold hover:bg-stone-50">
+                  <i data-lucide="volume-2" class="w-4 h-4 text-emerald-700"></i><span id="listenBtnLabel" data-i18n="btnListen">Listen</span>
+                </button>
+                <button type="button" id="askGeminiBtn" class="flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl bg-emerald-700 text-white text-sm font-semibold hover:bg-emerald-800">
+                  <i data-lucide="sparkles" class="w-4 h-4"></i><span data-i18n="btnAskAI">Ask Gemini AI</span>
+                </button>
+              </div>
+              <button type="button" id="offerToTradersBtn" class="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-sm font-bold">
+                <i data-lucide="send" class="w-4 h-4"></i><span data-i18n="btnOfferTraders">Offer Lot to Verified Traders</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Chart Card -->
+          <div class="lg:col-span-7 bg-white rounded-2xl border border-stone-200 p-5 shadow-sm">
+            <div class="flex items-center justify-between mb-4">
+              <div>
+                <h2 class="text-base font-bold text-stone-900" id="chartTitle">Agmarknet APMC Price Trend</h2>
+                <p class="text-xs text-stone-500">Daily modal price (₹/quintal)</p>
+              </div>
+              <div class="inline-flex bg-stone-100 rounded-lg p-0.5 border border-stone-200">
+                <button type="button" data-range="7" class="range-btn px-2.5 py-1 text-xs font-semibold rounded-md text-stone-600">7D</button>
+                <button type="button" data-range="14" class="range-btn px-2.5 py-1 text-xs font-semibold rounded-md bg-white text-emerald-800 shadow-sm">14D</button>
+              </div>
+            </div>
+            <div class="grid grid-cols-3 gap-2.5 mb-4">
+              <div class="rounded-xl bg-stone-50 border border-stone-200 px-3 py-2"><div class="text-[11px] text-stone-500">Period Low</div><div id="statLow" class="text-sm font-bold">₹1,840</div></div>
+              <div class="rounded-xl bg-emerald-50 border border-emerald-200 px-3 py-2"><div class="text-[11px] text-emerald-700">Period Avg</div><div id="statAvg" class="text-sm font-bold text-emerald-900">₹2,025</div></div>
+              <div class="rounded-xl bg-stone-50 border border-stone-200 px-3 py-2"><div class="text-[11px] text-stone-500">Period High</div><div id="statHigh" class="text-sm font-bold">₹2,150</div></div>
+            </div>
+            <div class="relative h-64 w-full"><canvas id="priceChart"></canvas></div>
+          </div>
+        </div>
+
+        <!-- Nearby Mandi Arbitrage -->
+        <div class="bg-white rounded-2xl border border-stone-200 p-5 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <h2 class="text-base font-bold text-stone-900" data-i18n="arbitrageTitle">Nearby Mandi Arbitrage (Net Profit After Transport)</h2>
+            <span id="arbitrageLotChip" class="text-xs font-semibold px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200">For 10 qtl lot</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-sm">
+              <thead>
+                <tr class="border-b border-stone-200 text-[11px] font-bold uppercase text-stone-500">
+                  <th class="py-2 pr-4">APMC Mandi</th><th class="py-2 px-3">Distance</th><th class="py-2 px-3">Modal Price</th><th class="py-2 px-3">Transport/qtl</th><th class="py-2 px-3">Net Price/qtl</th><th class="py-2 pl-3 text-right">Net Gain vs Local</th>
+                </tr>
+              </thead>
+              <tbody id="arbitrageTableBody" class="divide-y divide-stone-100"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: TRADER CHAT, CALLING & MAPS -->
+      <section id="panel-chat" class="tab-panel">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <div class="lg:col-span-4 bg-white rounded-2xl border border-stone-200 shadow-sm overflow-hidden flex flex-col">
+            <div class="p-4 border-b border-stone-200 bg-stone-50 flex items-center justify-between">
+              <div>
+                <h2 class="text-sm font-bold text-stone-900">Verified APMC Traders</h2>
+                <p class="text-xs text-stone-500">Chat, calls &amp; yard maps — 0% fee</p>
+              </div>
+              <button type="button" id="simulateIncomingCallBtn" title="Test an incoming trader call" class="px-2.5 py-1.5 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 text-[11px] font-bold flex items-center gap-1">
+                <i data-lucide="phone-incoming" class="w-3.5 h-3.5"></i>Demo Call
+              </button>
+            </div>
+            <div id="traderList" class="divide-y divide-stone-100"></div>
+          </div>
+
+          <div class="lg:col-span-8 bg-white rounded-2xl border border-stone-200 shadow-sm flex flex-col min-h-[540px]">
+            <div class="p-4 border-b border-stone-200 flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="relative shrink-0">
+                  <div id="activeTraderAvatar" class="w-10 h-10 rounded-full bg-emerald-100 text-emerald-800 font-bold flex items-center justify-center text-sm">SA</div>
+                  <span class="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-emerald-500 ring-2 ring-white"></span>
+                </div>
+                <div class="min-w-0">
+                  <div class="flex items-center gap-2">
+                    <h3 id="activeTraderName" class="text-sm font-bold text-stone-900 truncate">Suresh Agro Traders</h3>
+                    <span id="activeTraderRating" class="text-xs font-semibold px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200 shrink-0">4.8 ★</span>
+                  </div>
+                  <p id="activeTraderMeta" class="text-xs text-stone-500 truncate">Shivamogga APMC • +91 98450 11223</p>
+                </div>
+              </div>
+
+              <!-- Map, Call & Broadcast Actions -->
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <button type="button" id="openTraderMapBtn" title="View Trader Location on Google Maps" class="p-2 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 flex items-center gap-1.5 text-xs font-semibold px-3">
+                  <i data-lucide="map-pin" class="w-4 h-4"></i><span>Map</span>
+                </button>
+                <button type="button" id="voiceCallBtn" title="In-App Voice Call" class="p-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white shadow-sm flex items-center gap-1.5 text-xs font-semibold px-3">
+                  <i data-lucide="phone" class="w-4 h-4"></i><span class="hidden sm:inline">Call</span>
+                </button>
+                <button type="button" id="videoCallBtn" title="In-App Video Call" class="p-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 border border-stone-200">
+                  <i data-lucide="video" class="w-4 h-4"></i>
+                </button>
+                <a id="directDialLink" href="tel:+919845011223" title="Direct Mobile SIM Call (Offline Fallback)" class="p-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 border border-stone-200">
+                  <i data-lucide="smartphone" class="w-4 h-4"></i>
+                </a>
+                <button type="button" id="toggleBroadcastBtn" class="px-3 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs font-semibold border border-emerald-200">Broadcast Lot</button>
+              </div>
+            </div>
+
+            <!-- Compact Trader Address Strip -->
+            <div class="px-4 py-2 bg-stone-50 border-b border-stone-200 flex flex-wrap items-center justify-between gap-2 text-xs">
+              <div class="flex items-center gap-1.5 text-stone-600 min-w-0">
+                <i data-lucide="navigation" class="w-3.5 h-3.5 text-emerald-700 shrink-0"></i>
+                <span id="activeTraderAddressBar" class="truncate">Shop #14, Marketyard APMC, Vinoba Nagara, Shivamogga, Karnataka 577204</span>
+              </div>
+              <button type="button" id="inlineDirectionsBtn" class="text-emerald-700 hover:underline font-semibold shrink-0">View Map &amp; Directions →</button>
+            </div>
+
+            <div id="broadcastBar" class="hidden p-3 bg-amber-50 border-b border-amber-200">
+              <form id="broadcastForm" class="grid grid-cols-1 sm:grid-cols-4 gap-2 items-end">
+                <div><label class="block text-[11px] font-semibold text-amber-900">Crop</label><input id="broadcastCrop" type="text" value="Grade-A Tomato" required class="w-full rounded-lg border border-amber-300 px-2 py-1 text-xs" /></div>
+                <div><label class="block text-[11px] font-semibold text-amber-900">Qty (qtl)</label><input id="broadcastQty" type="number" min="1" value="10" required class="w-full rounded-lg border border-amber-300 px-2 py-1 text-xs" /></div>
+                <div><label class="block text-[11px] font-semibold text-amber-900">Ask (₹/qtl)</label><input id="broadcastPrice" type="number" min="100" value="2150" required class="w-full rounded-lg border border-amber-300 px-2 py-1 text-xs" /></div>
+                <button type="submit" class="px-3 py-1.5 rounded-lg bg-emerald-700 text-white text-xs font-bold">Post Lot</button>
+              </form>
+            </div>
+
+            <div id="chatMessages" class="flex-1 p-4 space-y-3 overflow-y-auto bg-stone-50 max-h-[380px]"></div>
+
+            <form id="chatForm" class="p-3 border-t border-stone-200 flex gap-2">
+              <button type="button" id="shareLocationBtn" title="Share Farm Pickup Location Pin" class="px-3 py-2 rounded-xl border border-stone-300 bg-stone-50 hover:bg-stone-100 text-stone-700 flex items-center justify-center">
+                <i data-lucide="map-pin" class="w-4 h-4 text-emerald-700"></i>
+              </button>
+              <input id="chatInput" type="text" placeholder="Type a message or counter-offer..." autocomplete="off" class="flex-1 rounded-xl border border-stone-300 bg-stone-50 px-3 py-2 text-sm" />
+              <button type="submit" class="px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-semibold">Send</button>
             </form>
           </div>
-          <div class="lg:col-span-7 bg-white rounded-2xl border border-stone-200 p-5 shadow-sm">
-            <div class="flex items-center justify-between mb-3">
-              <h3 class="text-base font-bold">Expense Ledger</h3>
-              <button type="button" id="exportPnlBtn" class="px-3 py-1.5 rounded-xl border border-emerald-700 text-emerald-800 bg-emerald-50 text-xs font-bold">Export P&amp;L (CSV)</button>
+        </div>
+      </section>
+
+      <!-- TAB 3: FARMER TOOLKIT -->
+      <section id="panel-toolkit" class="tab-panel space-y-5">
+        <div class="flex flex-wrap gap-2 bg-white p-2 rounded-2xl border border-stone-200 shadow-sm">
+          <button type="button" data-tool="khata" class="tool-tab px-4 py-2 rounded-xl text-sm font-semibold bg-emerald-700 text-white">Kisan Khata (P&amp;L)</button>
+          <button type="button" data-tool="spraysafe" class="tool-tab px-4 py-2 rounded-xl text-sm font-semibold text-stone-600 hover:bg-stone-100">SpraySafe Weather</button>
+          <button type="button" data-tool="tractors" class="tool-tab px-4 py-2 rounded-xl text-sm font-semibold text-stone-600 hover:bg-stone-100">KisanTractor Pool</button>
+        </div>
+
+        <!-- Kisan Khata -->
+        <div id="tool-khata" class="toolkit-panel active space-y-5">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="bg-white rounded-2xl border border-stone-200 p-4 shadow-sm">
+              <div class="text-xs font-semibold text-stone-500">Expected Revenue</div>
+              <div id="khataRevenue" class="text-2xl font-extrabold mt-1">₹21,500</div>
+              <div id="khataRevenueMeta" class="text-xs text-stone-500 mt-1">10 qtl × ₹2,150/qtl</div>
             </div>
-            <div id="expenseList" class="divide-y divide-stone-100"></div>
+            <div class="bg-white rounded-2xl border border-stone-200 p-4 shadow-sm">
+              <div class="text-xs font-semibold text-stone-500">Total Expenses</div>
+              <div id="khataExpensesTotal" class="text-2xl font-extrabold mt-1">₹9,200</div>
+              <div id="khataExpenseCount" class="text-xs text-stone-500 mt-1">3 entries</div>
+            </div>
+            <div class="bg-emerald-50 rounded-2xl border border-emerald-200 p-4 shadow-sm">
+              <div class="text-xs font-semibold text-emerald-800">Live Net Profit</div>
+              <div id="khataNetProfit" class="text-2xl font-extrabold text-emerald-800 mt-1">₹12,300</div>
+              <div id="khataMargin" class="text-xs font-semibold text-emerald-700 mt-1">57.2% Net Margin</div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <div class="lg:col-span-5 bg-white rounded-2xl border border-stone-200 p-5 shadow-sm">
+              <h3 class="text-base font-bold mb-3">Add Crop Expense</h3>
+              <form id="khataForm" class="space-y-3">
+                <div>
+                  <label class="block text-xs font-semibold text-stone-600 mb-1">Category</label>
+                  <input id="expenseCategory" type="text" placeholder="e.g. Fertilizer & Spray" required class="w-full rounded-xl border border-stone-300 bg-stone-50 px-3 py-2 text-sm" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-stone-600 mb-1">Amount (₹)</label>
+                  <input id="expenseAmount" type="number" min="1" placeholder="e.g. 1500" required class="w-full rounded-xl border border-stone-300 bg-stone-50 px-3 py-2 text-sm" />
+                </div>
+                <button type="submit" class="w-full py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-semibold">Add to Kisan Khata</button>
+              </form>
+            </div>
+            <div class="lg:col-span-7 bg-white rounded-2xl border border-stone-200 p-5 shadow-sm">
+              <div class="flex items-center justify-between mb-3">
+                <h3 class="text-base font-bold">Expense Ledger</h3>
+                <button type="button" id="exportPnlBtn" class="px-3 py-1.5 rounded-xl border border-emerald-700 text-emerald-800 bg-emerald-50 text-xs font-bold">Export P&amp;L (CSV)</button>
+              </div>
+              <div id="expenseList" class="divide-y divide-stone-100"></div>
+            </div>
           </div>
         </div>
-      </div>
 
-      <!-- SpraySafe -->
-      <div id="tool-spraysafe" class="toolkit-panel bg-white rounded-2xl border border-stone-200 p-5 shadow-sm">
-        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
-          <h3 class="text-base font-bold">SpraySafe — Weather-Synced Spray Windows</h3>
-          <select id="weatherProfileSelect" class="rounded-lg border border-stone-300 bg-stone-50 px-3 py-1.5 text-xs font-semibold">
-            <option value="clear">Clear Post-Monsoon (Shivamogga)</option>
-            <option value="windy">Gusty Afternoon (Davanagere)</option>
-            <option value="rainy">Coastal Showers (Udupi)</option>
-          </select>
-        </div>
-        <div id="weatherStatsStrip" class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-4"></div>
-        <div id="sprayWindowsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
-      </div>
-
-      <!-- KisanTractor Pool -->
-      <div id="tool-tractors" class="toolkit-panel bg-white rounded-2xl border border-stone-200 p-5 shadow-sm">
-        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
-          <h3 class="text-base font-bold">KisanTractor Pool — Shared Machinery Booking</h3>
-          <div class="flex flex-wrap items-center gap-2">
-            <select id="tractorHoursInput" class="rounded-xl border border-stone-200 bg-stone-50 px-3 py-2 text-xs font-bold">
-              <option value="2">2 hrs</option><option value="3" selected>3 hrs</option><option value="4">4 hrs</option><option value="6">6 hrs</option>
+        <!-- SpraySafe -->
+        <div id="tool-spraysafe" class="toolkit-panel bg-white rounded-2xl border border-stone-200 p-5 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <h3 class="text-base font-bold">SpraySafe — Weather-Synced Spray Windows</h3>
+            <select id="weatherProfileSelect" class="rounded-lg border border-stone-300 bg-stone-50 px-3 py-1.5 text-xs font-semibold">
+              <option value="clear">Clear Post-Monsoon (Shivamogga)</option>
+              <option value="windy">Gusty Afternoon (Davanagere)</option>
+              <option value="rainy">Coastal Showers (Udupi)</option>
             </select>
-            <button type="button" id="neighborSplitToggle" class="px-3 py-2 rounded-xl border border-emerald-600 bg-emerald-50 text-emerald-800 text-xs font-bold">
-              <span id="neighborSplitLabel">Neighbor-Split: ON (25% OFF)</span>
+          </div>
+          <div id="weatherStatsStrip" class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-4"></div>
+          <div id="sprayWindowsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+        </div>
+
+        <!-- KisanTractor Pool -->
+        <div id="tool-tractors" class="toolkit-panel bg-white rounded-2xl border border-stone-200 p-5 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <h3 class="text-base font-bold">KisanTractor Pool — Shared Machinery Booking</h3>
+            <div class="flex flex-wrap items-center gap-2">
+              <select id="tractorHoursInput" class="rounded-xl border border-stone-200 bg-stone-50 px-3 py-2 text-xs font-bold">
+                <option value="2">2 hrs</option><option value="3" selected>3 hrs</option><option value="4">4 hrs</option><option value="6">6 hrs</option>
+              </select>
+              <button type="button" id="neighborSplitToggle" class="px-3 py-2 rounded-xl border border-emerald-600 bg-emerald-50 text-emerald-800 text-xs font-bold">
+                <span id="neighborSplitLabel">Neighbor-Split: ON (25% OFF)</span>
+              </button>
+            </div>
+          </div>
+          <div id="tractorGrid" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- TRADER GOOGLE MAPS & LOCATION MODAL -->
+    <div id="mapModal" class="hidden fixed inset-0 z-50 bg-stone-950/70 backdrop-blur-sm flex items-center justify-center p-4">
+      <div class="w-full max-w-2xl rounded-3xl bg-white shadow-2xl border border-stone-200 overflow-hidden">
+        <div class="px-5 py-4 border-b border-stone-200 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="w-9 h-9 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center shrink-0">
+              <i data-lucide="map-pin" class="w-5 h-5"></i>
+            </span>
+            <div class="min-w-0">
+              <h3 id="mapModalTitle" class="text-base font-bold text-stone-900 truncate">Suresh Agro Traders</h3>
+              <p id="mapModalSubtitle" class="text-xs text-stone-500 truncate">Shivamogga APMC • Open 6:00 AM – 7:00 PM</p>
+            </div>
+          </div>
+          <button type="button" id="closeMapModalBtn" class="p-2 rounded-xl hover:bg-stone-100 text-stone-500">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+
+        <!-- Embedded Google Map -->
+        <div class="relative w-full h-72 bg-stone-100">
+          <iframe id="googleMapFrame" title="Trader Location Map" class="w-full h-full border-0" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src=""></iframe>
+        </div>
+
+        <!-- Address & Actions -->
+        <div class="p-5 space-y-4">
+          <div class="rounded-2xl bg-stone-50 border border-stone-200 p-3.5 flex flex-wrap items-start justify-between gap-3">
+            <div class="space-y-1 flex-1 min-w-[200px]">
+              <div class="text-[11px] font-bold uppercase text-stone-500">Verified Yard Address</div>
+              <p id="mapModalAddress" class="text-sm font-medium text-stone-800"></p>
+              <div class="flex flex-wrap items-center gap-3 text-xs text-stone-500 pt-1">
+                <span id="mapModalCoords" class="font-mono"></span>
+                <span id="mapDistanceBadge" class="hidden px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-semibold"></span>
+              </div>
+            </div>
+            <button type="button" id="copyAddressBtn" class="px-3 py-1.5 rounded-xl border border-stone-300 bg-white hover:bg-stone-100 text-xs font-semibold flex items-center gap-1.5">
+              <i data-lucide="copy" class="w-3.5 h-3.5"></i>Copy
             </button>
           </div>
-        </div>
-        <div id="tractorGrid" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
-      </div>
-    </section>
-  </main>
 
-  <!-- TRADER GOOGLE MAPS & LOCATION MODAL -->
-  <div id="mapModal" class="hidden fixed inset-0 z-50 bg-stone-950/70 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="w-full max-w-2xl rounded-3xl bg-white shadow-2xl border border-stone-200 overflow-hidden">
-      <div class="px-5 py-4 border-b border-stone-200 flex items-center justify-between gap-3">
-        <div class="flex items-center gap-2.5 min-w-0">
-          <span class="w-9 h-9 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center shrink-0">
-            <i data-lucide="map-pin" class="w-5 h-5"></i>
-          </span>
-          <div class="min-w-0">
-            <h3 id="mapModalTitle" class="text-base font-bold text-stone-900 truncate">Suresh Agro Traders</h3>
-            <p id="mapModalSubtitle" class="text-xs text-stone-500 truncate">Shivamogga APMC • Open 6:00 AM – 7:00 PM</p>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <button type="button" id="calcDistanceBtn" class="flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl border border-stone-300 bg-white hover:bg-stone-50 text-xs font-bold text-stone-700">
+              <i data-lucide="locate-fixed" class="w-4 h-4 text-emerald-700"></i>My Distance
+            </button>
+            <a id="openGoogleMapsLink" href="#" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold">
+              <i data-lucide="external-link" class="w-4 h-4"></i>Open Google Maps
+            </a>
+            <a id="getDirectionsLink" href="#" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold">
+              <i data-lucide="navigation" class="w-4 h-4"></i>Get Directions
+            </a>
           </div>
-        </div>
-        <button type="button" id="closeMapModalBtn" class="p-2 rounded-xl hover:bg-stone-100 text-stone-500">
-          <i data-lucide="x" class="w-5 h-5"></i>
-        </button>
-      </div>
-
-      <!-- Embedded Google Map -->
-      <div class="relative w-full h-72 bg-stone-100">
-        <iframe id="googleMapFrame" title="Trader Location Map" class="w-full h-full border-0" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src=""></iframe>
-      </div>
-
-      <!-- Address & Actions -->
-      <div class="p-5 space-y-4">
-        <div class="rounded-2xl bg-stone-50 border border-stone-200 p-3.5 flex flex-wrap items-start justify-between gap-3">
-          <div class="space-y-1 flex-1 min-w-[200px]">
-            <div class="text-[11px] font-bold uppercase text-stone-500">Verified Yard Address</div>
-            <p id="mapModalAddress" class="text-sm font-medium text-stone-800"></p>
-            <div class="flex flex-wrap items-center gap-3 text-xs text-stone-500 pt-1">
-              <span id="mapModalCoords" class="font-mono"></span>
-              <span id="mapDistanceBadge" class="hidden px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-semibold"></span>
-            </div>
-          </div>
-          <button type="button" id="copyAddressBtn" class="px-3 py-1.5 rounded-xl border border-stone-300 bg-white hover:bg-stone-100 text-xs font-semibold flex items-center gap-1.5">
-            <i data-lucide="copy" class="w-3.5 h-3.5"></i>Copy
-          </button>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-          <button type="button" id="calcDistanceBtn" class="flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl border border-stone-300 bg-white hover:bg-stone-50 text-xs font-bold text-stone-700">
-            <i data-lucide="locate-fixed" class="w-4 h-4 text-emerald-700"></i>My Distance
-          </button>
-          <a id="openGoogleMapsLink" href="#" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold">
-            <i data-lucide="external-link" class="w-4 h-4"></i>Open Google Maps
-          </a>
-          <a id="getDirectionsLink" href="#" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold">
-            <i data-lucide="navigation" class="w-4 h-4"></i>Get Directions
-          </a>
         </div>
       </div>
     </div>
-  </div>
 
-  <!-- ACTIVE / INCOMING CALL MODAL -->
-  <div id="callModal" class="hidden fixed inset-0 z-50 bg-stone-950/80 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="w-full max-w-md rounded-3xl bg-stone-900 text-white shadow-2xl border border-stone-700 overflow-hidden">
-      <div class="px-5 py-3.5 flex items-center justify-between border-b border-stone-800">
-        <span id="callTypeLabel" class="text-xs font-bold uppercase tracking-wider text-emerald-400">Voice Call</span>
-        <button type="button" id="minimizeCallBtn" class="text-xs text-stone-300 hover:text-white flex items-center gap-1 bg-stone-800 px-2.5 py-1 rounded-lg">
-          <i data-lucide="message-square" class="w-3.5 h-3.5"></i>Chat
-        </button>
-      </div>
-
-      <div class="relative p-6 flex flex-col items-center justify-center min-h-[260px]">
-        <video id="localVideo" autoplay muted playsinline class="hidden absolute inset-0 w-full h-full object-cover opacity-85"></video>
-        <div id="callAvatarWrap" class="relative z-10 flex flex-col items-center">
-          <div class="relative mb-4">
-            <span id="callPulseRing" class="call-pulse absolute inset-0 rounded-full bg-emerald-500"></span>
-            <div id="callAvatar" class="relative w-24 h-24 rounded-full bg-emerald-700 text-white text-2xl font-extrabold flex items-center justify-center shadow-lg border-2 border-emerald-400">SA</div>
-          </div>
-          <h3 id="callTraderName" class="text-xl font-bold text-center drop-shadow">Suresh Agro Traders</h3>
-          <p id="callTraderLocation" class="text-xs text-stone-300 mt-0.5 drop-shadow">Shivamogga APMC • +91 98450 11223</p>
-          <div id="callStatusText" class="mt-3 px-3 py-1 rounded-full bg-stone-800/90 text-emerald-300 text-xs font-mono font-semibold">Ringing...</div>
-          <p id="callMediaNote" class="text-[11px] text-stone-400 mt-2 text-center"></p>
+    <!-- ACTIVE / INCOMING CALL MODAL -->
+    <div id="callModal" class="hidden fixed inset-0 z-50 bg-stone-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+      <div class="w-full max-w-md rounded-3xl bg-stone-900 text-white shadow-2xl border border-stone-700 overflow-hidden">
+        <div class="px-5 py-3.5 flex items-center justify-between border-b border-stone-800">
+          <span id="callTypeLabel" class="text-xs font-bold uppercase tracking-wider text-emerald-400">Voice Call</span>
+          <button type="button" id="minimizeCallBtn" class="text-xs text-stone-300 hover:text-white flex items-center gap-1 bg-stone-800 px-2.5 py-1 rounded-lg">
+            <i data-lucide="message-square" class="w-3.5 h-3.5"></i>Chat
+          </button>
         </div>
-      </div>
 
-      <div id="incomingCallControls" class="hidden px-6 pb-6 pt-2 flex items-center justify-center gap-8">
-        <button type="button" id="declineIncomingBtn" class="flex flex-col items-center gap-1.5">
-          <span class="w-14 h-14 rounded-full bg-rose-600 hover:bg-rose-700 flex items-center justify-center shadow-lg"><i data-lucide="phone-off" class="w-6 h-6"></i></span>
-          <span class="text-xs text-stone-300">Decline</span>
-        </button>
-        <button type="button" id="acceptIncomingBtn" class="flex flex-col items-center gap-1.5">
-          <span class="w-14 h-14 rounded-full bg-emerald-600 hover:bg-emerald-500 flex items-center justify-center shadow-lg"><i data-lucide="phone" class="w-6 h-6"></i></span>
-          <span class="text-xs text-stone-300">Answer</span>
-        </button>
-      </div>
+        <div class="relative p-6 flex flex-col items-center justify-center min-h-[260px]">
+          <video id="localVideo" autoplay muted playsinline class="hidden absolute inset-0 w-full h-full object-cover opacity-85"></video>
+          <div id="callAvatarWrap" class="relative z-10 flex flex-col items-center">
+            <div class="relative mb-4">
+              <span id="callPulseRing" class="call-pulse absolute inset-0 rounded-full bg-emerald-500"></span>
+              <div id="callAvatar" class="relative w-24 h-24 rounded-full bg-emerald-700 text-white text-2xl font-extrabold flex items-center justify-center shadow-lg border-2 border-emerald-400">SA</div>
+            </div>
+            <h3 id="callTraderName" class="text-xl font-bold text-center drop-shadow">Suresh Agro Traders</h3>
+            <p id="callTraderLocation" class="text-xs text-stone-300 mt-0.5 drop-shadow">Shivamogga APMC • +91 98450 11223</p>
+            <div id="callStatusText" class="mt-3 px-3 py-1 rounded-full bg-stone-800/90 text-emerald-300 text-xs font-mono font-semibold">Ringing...</div>
+            <p id="callMediaNote" class="text-[11px] text-stone-400 mt-2 text-center"></p>
+          </div>
+        </div>
 
-      <div id="activeCallControls" class="px-6 pb-6 pt-2 flex items-center justify-center gap-4">
-        <button type="button" id="toggleMuteBtn" class="flex flex-col items-center gap-1">
-          <span id="muteIconWrap" class="w-12 h-12 rounded-full bg-stone-800 hover:bg-stone-700 flex items-center justify-center"><i data-lucide="mic" class="w-5 h-5"></i></span>
-          <span id="muteLabel" class="text-[11px] text-stone-300">Mute</span>
-        </button>
-        <button type="button" id="toggleSpeakerBtn" class="flex flex-col items-center gap-1">
-          <span id="speakerIconWrap" class="w-12 h-12 rounded-full bg-stone-800 hover:bg-stone-700 flex items-center justify-center"><i data-lucide="volume-2" class="w-5 h-5"></i></span>
-          <span class="text-[11px] text-stone-300">Speaker</span>
-        </button>
-        <button type="button" id="toggleCameraBtn" class="hidden flex flex-col items-center gap-1">
-          <span id="cameraIconWrap" class="w-12 h-12 rounded-full bg-stone-800 hover:bg-stone-700 flex items-center justify-center"><i data-lucide="video" class="w-5 h-5"></i></span>
-          <span class="text-[11px] text-stone-300">Camera</span>
-        </button>
-        <button type="button" id="endCallBtn" class="flex flex-col items-center gap-1">
-          <span class="w-14 h-14 rounded-full bg-rose-600 hover:bg-rose-700 flex items-center justify-center shadow-lg"><i data-lucide="phone-off" class="w-6 h-6"></i></span>
-          <span class="text-[11px] text-rose-300 font-semibold">End</span>
-        </button>
+        <div id="incomingCallControls" class="hidden px-6 pb-6 pt-2 flex items-center justify-center gap-8">
+          <button type="button" id="declineIncomingBtn" class="flex flex-col items-center gap-1.5">
+            <span class="w-14 h-14 rounded-full bg-rose-600 hover:bg-rose-700 flex items-center justify-center shadow-lg"><i data-lucide="phone-off" class="w-6 h-6"></i></span>
+            <span class="text-xs text-stone-300">Decline</span>
+          </button>
+          <button type="button" id="acceptIncomingBtn" class="flex flex-col items-center gap-1.5">
+            <span class="w-14 h-14 rounded-full bg-emerald-600 hover:bg-emerald-500 flex items-center justify-center shadow-lg"><i data-lucide="phone" class="w-6 h-6"></i></span>
+            <span class="text-xs text-stone-300">Answer</span>
+          </button>
+        </div>
+
+        <div id="activeCallControls" class="px-6 pb-6 pt-2 flex items-center justify-center gap-4">
+          <button type="button" id="toggleMuteBtn" class="flex flex-col items-center gap-1">
+            <span id="muteIconWrap" class="w-12 h-12 rounded-full bg-stone-800 hover:bg-stone-700 flex items-center justify-center"><i data-lucide="mic" class="w-5 h-5"></i></span>
+            <span id="muteLabel" class="text-[11px] text-stone-300">Mute</span>
+          </button>
+          <button type="button" id="toggleSpeakerBtn" class="flex flex-col items-center gap-1">
+            <span id="speakerIconWrap" class="w-12 h-12 rounded-full bg-stone-800 hover:bg-stone-700 flex items-center justify-center"><i data-lucide="volume-2" class="w-5 h-5"></i></span>
+            <span class="text-[11px] text-stone-300">Speaker</span>
+          </button>
+          <button type="button" id="toggleCameraBtn" class="hidden flex flex-col items-center gap-1">
+            <span id="cameraIconWrap" class="w-12 h-12 rounded-full bg-stone-800 hover:bg-stone-700 flex items-center justify-center"><i data-lucide="video" class="w-5 h-5"></i></span>
+            <span class="text-[11px] text-stone-300">Camera</span>
+          </button>
+          <button type="button" id="endCallBtn" class="flex flex-col items-center gap-1">
+            <span class="w-14 h-14 rounded-full bg-rose-600 hover:bg-rose-700 flex items-center justify-center shadow-lg"><i data-lucide="phone-off" class="w-6 h-6"></i></span>
+            <span class="text-[11px] text-rose-300 font-semibold">End</span>
+          </button>
+        </div>
       </div>
     </div>
   </div>
@@ -523,9 +617,36 @@
     };
 
     const I18N = {
-      en: { appTitle: "Mandi Price Whisperer", appSubtitle: "APMC Advisory • Direct Trader Chat • Farmer Toolkit", tabAdvisory: "Price Advisory", tabChat: "Trader Chat", tabToolkit: "Farmer Toolkit", labelCrop: "Select Crop", labelMandi: "APMC Mandi", labelLotQty: "Harvest Lot (Quintals)", btnListen: "Listen", btnStop: "Stop", btnAskAI: "Ask Gemini AI", btnOfferTraders: "Offer Lot to Verified Traders", arbitrageTitle: "Nearby Mandi Arbitrage (Net Profit After Transport)", langName: "English" },
-      hi: { appTitle: "मंडी प्राइस व्हिस्परर", appSubtitle: "APMC सलाह • सीधा व्यापारी चैट • किसान टूलकिट", tabAdvisory: "भाव सलाह", tabChat: "व्यापारी चैट", tabToolkit: "किसान टूलकिट", labelCrop: "फसल चुनें", labelMandi: "APMC मंडी", labelLotQty: "फसल की मात्रा (क्विंटल)", btnListen: "सुनें", btnStop: "रोकें", btnAskAI: "Gemini AI से पूछें", btnOfferTraders: "व्यापारियों को ऑफर भेजें", arbitrageTitle: "नजदीकी मंडी तुलना (परिवहन के बाद शुद्ध लाभ)", langName: "हिन्दी" },
-      kn: { appTitle: "ಮಂಡಿ ಪ್ರೈಸ್ ವಿಸ್ಪರರ್", appSubtitle: "APMC ಸಲಹೆ • ನೇರ ವ್ಯಾಪಾರಿ ಚಾಟ್ • ರೈತ ಟೂಲ್‌ಕಿಟ್", tabAdvisory: "ಬೆಲೆ ಸಲಹೆ", tabChat: "ವ್ಯಾಪಾರಿ ಚಾಟ್", tabToolkit: "ರೈತ ಟೂಲ್‌ಕಿಟ್", labelCrop: "ಬೆಳೆ ಆಯ್ಕೆಮಾಡಿ", labelMandi: "APMC ಮಂಡಿ", labelLotQty: "ಬೆಳೆ ಪ್ರಮಾಣ (ಕ್ವಿಂಟಾಲ್)", btnListen: "ಕೇಳಿ", btnStop: "ನಿಲ್ಲಿಸಿ", btnAskAI: "Gemini AI ಕೇಳಿ", btnOfferTraders: "ವ್ಯಾಪಾರಿಗಳಿಗೆ ಆಫರ್ ಕಳುಹಿಸಿ", arbitrageTitle: "ಹತ್ತಿರದ ಮಂಡಿ ಲಾಭದ ಹೋಲಿಕೆ (ಸಾರಿಗೆ ನಂತರ)", langName: "ಕನ್ನಡ" }
+      en: {
+        appTitle: "Mandi Price Whisperer", appSubtitle: "APMC Advisory • Direct Trader Chat • Farmer Toolkit",
+        loginHeading: "Farmer Portal Sign In", loginSubheading: "Access live APMC rates, verified traders, and farm tools",
+        labelUsername: "Username", labelPassword: "Password", rememberMe: "Keep me signed in",
+        btnSignIn: "Sign In to Mandi Dashboard", btnLogout: "Logout",
+        tabAdvisory: "Price Advisory", tabChat: "Trader Chat", tabToolkit: "Farmer Toolkit",
+        labelCrop: "Select Crop", labelMandi: "APMC Mandi", labelLotQty: "Harvest Lot (Quintals)",
+        btnListen: "Listen", btnStop: "Stop", btnAskAI: "Ask Gemini AI", btnOfferTraders: "Offer Lot to Verified Traders",
+        arbitrageTitle: "Nearby Mandi Arbitrage (Net Profit After Transport)", langName: "English"
+      },
+      hi: {
+        appTitle: "मंडी प्राइस व्हिस्परर", appSubtitle: "APMC सलाह • सीधा व्यापारी चैट • किसान टूलकिट",
+        loginHeading: "किसान पोर्टल लॉगिन", loginSubheading: "लाइव APMC भाव, सत्यापित व्यापारी और किसान टूल देखें",
+        labelUsername: "यूज़रनेम", labelPassword: "पासवर्ड", rememberMe: "लॉगिन बनाए रखें",
+        btnSignIn: "मंडी डैशबोर्ड में प्रवेश करें", btnLogout: "लॉगआउट",
+        tabAdvisory: "भाव सलाह", tabChat: "व्यापारी चैट", tabToolkit: "किसान टूलकिट",
+        labelCrop: "फसल चुनें", labelMandi: "APMC मंडी", labelLotQty: "फसल की मात्रा (क्विंटल)",
+        btnListen: "सुनें", btnStop: "रोकें", btnAskAI: "Gemini AI से पूछें", btnOfferTraders: "व्यापारियों को ऑफर भेजें",
+        arbitrageTitle: "नजदीकी मंडी तुलना (परिवहन के बाद शुद्ध लाभ)", langName: "हिन्दी"
+      },
+      kn: {
+        appTitle: "ಮಂಡಿ ಪ್ರೈಸ್ ವಿಸ್ಪರರ್", appSubtitle: "APMC ಸಲಹೆ • ನೇರ ವ್ಯಾಪಾರಿ ಚಾಟ್ • ರೈತ ಟೂಲ್‌ಕಿಟ್",
+        loginHeading: "ರೈತ ಪೋರ್ಟಲ್ ಲಾಗಿನ್", loginSubheading: "ನೇರ APMC ದರಗಳು, ವ್ಯಾಪಾರಿ ಚಾಟ್ ಮತ್ತು ರೈತ ಸಲಕರಣೆಗಳು",
+        labelUsername: "ಬಳಕೆದಾರ ಹೆಸರು", labelPassword: "ಪಾಸ್‌ವರ್ಡ್", rememberMe: "ಸೈನ್ ಇನ್ ಆಗಿರಿ",
+        btnSignIn: "ಮಂಡಿ ಡ್ಯಾಶ್‌ಬೋರ್ಡ್ ತೆರೆಯಿರಿ", btnLogout: "ಲಾಗ್‌ಔಟ್",
+        tabAdvisory: "ಬೆಲೆ ಸಲಹೆ", tabChat: "ವ್ಯಾಪಾರಿ ಚಾಟ್", tabToolkit: "ರೈತ ಟೂಲ್‌ಕಿಟ್",
+        labelCrop: "ಬೆಳೆ ಆಯ್ಕೆಮಾಡಿ", labelMandi: "APMC ಮಂಡಿ", labelLotQty: "ಬೆಳೆ ಪ್ರಮಾಣ (ಕ್ವಿಂಟಾಲ್)",
+        btnListen: "ಕೇಳಿ", btnStop: "ನಿಲ್ಲಿಸಿ", btnAskAI: "Gemini AI ಕೇಳಿ", btnOfferTraders: "ವ್ಯಾಪಾರಿಗಳಿಗೆ ಆಫರ್ ಕಳುಹಿಸಿ",
+        arbitrageTitle: "ಹತ್ತಿರದ ಮಂಡಿ ಲಾಭದ ಹೋಲಿಕೆ (ಸಾರಿಗೆ ನಂತರ)", langName: "ಕನ್ನಡ"
+      }
     };
 
     const WEATHER_PROFILES = {
@@ -559,6 +680,7 @@
     };
 
     const state = {
+      user: null,
       lang: "en", crop: "tomato", district: "shivamogga", lotQty: 10, rangeDays: 14,
       aiAdviceOverride: null, isSpeaking: false, activeConvId: "tr_suresh",
       weatherProfile: "clear", neighborSplit: true, tractorHours: 3,
@@ -620,6 +742,40 @@
       setTimeout(() => t.remove(), 2600);
     }
 
+    /* ================= AUTHENTICATION (LOGIN / LOGOUT) ================= */
+    function enterApp(username, remember = true) {
+      const displayName = username.trim().charAt(0).toUpperCase() + username.trim().slice(1);
+      state.user = { username: username.trim(), displayName };
+      document.getElementById("loggedInUserLabel").textContent = displayName;
+
+      if (remember) {
+        sessionStorage.setItem("mpw_user", JSON.stringify(state.user));
+      }
+
+      document.getElementById("loginScreen").classList.add("hidden");
+      document.getElementById("appShell").classList.remove("hidden");
+      lucide.createIcons();
+      renderAdvisory();
+      renderChat();
+      renderSpraySafe();
+      renderTractors();
+    }
+
+    function logoutApp() {
+      if (state.call.active) endCall("ended");
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+      state.isSpeaking = false;
+      state.user = null;
+      sessionStorage.removeItem("mpw_user");
+
+      document.getElementById("loginPassword").value = "";
+      document.getElementById("loginError").classList.add("hidden");
+      document.getElementById("appShell").classList.add("hidden");
+      document.getElementById("loginScreen").classList.remove("hidden");
+      lucide.createIcons();
+      showToast("Signed out safely.");
+    }
+
     /* ================= MAPS & LOCATION SYSTEM ================= */
     function haversineKm(lat1, lon1, lat2, lon2) {
       const R = 6371;
@@ -637,7 +793,6 @@
       document.getElementById("mapModalCoords").textContent = `${lat.toFixed(4)}° N, ${lng.toFixed(4)}° E`;
       document.getElementById("mapDistanceBadge").classList.add("hidden");
 
-      // Embedded Google Maps iframe (works without an API key)
       document.getElementById("googleMapFrame").src = `https://maps.google.com/maps?q=${lat},${lng}&z=15&output=embed`;
       document.getElementById("openGoogleMapsLink").href = `https://www.google.com/maps/search/?api=1&query=${lat},${lng}`;
       document.getElementById("getDirectionsLink").href = `https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}`;
@@ -649,6 +804,7 @@
     function shareFarmerLocationInChat() {
       const conv = state.conversations.find((c) => c.id === state.activeConvId);
       if (!conv) return;
+      const farmerName = state.user ? state.user.displayName : "Farmer";
 
       const postPin = (lat, lng, label) => {
         conv.messages.push({
@@ -656,7 +812,7 @@
           sender: "farmer",
           time: nowTime(),
           type: "location",
-          locationPin: { title: "Farm Pickup Location", address: label, lat, lng }
+          locationPin: { title: `${farmerName}'s Pickup Location`, address: label, lat, lng }
         });
         renderChat();
         showToast("Location pin shared in chat!");
@@ -666,10 +822,10 @@
         showToast("Fetching GPS location...");
         navigator.geolocation.getCurrentPosition(
           (pos) => postPin(pos.coords.latitude, pos.coords.longitude, "Live GPS Farm-Gate Pin"),
-          () => postPin(13.9299, 75.5681, "Ramesh Farm Gate, Near Shivamogga (Demo Pin)")
+          () => postPin(13.9299, 75.5681, `${farmerName} Farm Gate, Near Shivamogga (Demo Pin)`)
         );
       } else {
-        postPin(13.9299, 75.5681, "Ramesh Farm Gate, Near Shivamogga (Demo Pin)");
+        postPin(13.9299, 75.5681, `${farmerName} Farm Gate, Near Shivamogga (Demo Pin)`);
       }
     }
 
@@ -892,7 +1048,6 @@
       feed.innerHTML = conv.messages.map((m) => {
         const isF = m.sender === "farmer";
 
-        // Location Pin Card in Chat
         if (m.type === "location") {
           const pin = m.locationPin;
           return `<div class="flex ${isF ? "justify-end" : "justify-start"}">
@@ -912,7 +1067,6 @@
           </div>`;
         }
 
-        // Call Log Card in Chat
         if (m.type === "call_log") {
           const cl = m.callLog;
           const icon = cl.callType === "video" ? "video" : (cl.connected ? "phone-call" : "phone-missed");
@@ -989,8 +1143,64 @@
       }).join("");
     }
 
+    function applyLanguage(lang) {
+      state.lang = lang;
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        if (I18N[lang][el.dataset.i18n]) el.textContent = I18N[lang][el.dataset.i18n];
+      });
+      document.querySelectorAll(".lang-btn").forEach((x) => {
+        const active = x.dataset.lang === lang;
+        const inLogin = Boolean(x.closest("#loginScreen"));
+        if (inLogin) {
+          x.className = `lang-btn px-2 py-1 text-[11px] font-semibold rounded-md ${active ? "bg-white text-emerald-800 shadow-sm" : "text-emerald-100 hover:text-white"}`;
+        } else {
+          x.className = `lang-btn px-2.5 py-1 text-xs font-semibold rounded-md ${active ? "bg-white text-emerald-800 shadow-sm" : "text-stone-600 hover:text-stone-900"}`;
+        }
+      });
+      if (state.user) renderAdvisory();
+    }
+
     /* ================= EVENT LISTENERS ================= */
     document.addEventListener("DOMContentLoaded", () => {
+      // Login Form & Controls
+      document.getElementById("togglePasswordBtn").addEventListener("click", () => {
+        const pwd = document.getElementById("loginPassword");
+        const icon = document.getElementById("passwordEyeIcon");
+        const isHidden = pwd.type === "password";
+        pwd.type = isHidden ? "text" : "password";
+        icon.setAttribute("data-lucide", isHidden ? "eye-off" : "eye");
+        lucide.createIcons();
+      });
+
+      document.getElementById("fillDemoLoginBtn").addEventListener("click", () => {
+        document.getElementById("loginUsername").value = "ramesh";
+        document.getElementById("loginPassword").value = "mandi123";
+        document.getElementById("loginError").classList.add("hidden");
+      });
+
+      document.getElementById("loginForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const username = document.getElementById("loginUsername").value.trim();
+        const password = document.getElementById("loginPassword").value;
+        const errBox = document.getElementById("loginError");
+
+        if (!username || password.length < 4) {
+          errBox.textContent = "Please enter a valid username and a password of at least 4 characters.";
+          errBox.classList.remove("hidden");
+          return;
+        }
+        errBox.classList.add("hidden");
+        const remember = document.getElementById("rememberMeCheck").checked;
+        enterApp(username, remember);
+        showToast(`Welcome back, ${state.user.displayName}!`);
+      });
+
+      document.getElementById("logoutBtn").addEventListener("click", logoutApp);
+
+      // Language buttons (works on both Login Screen & App Header)
+      document.querySelectorAll(".lang-btn").forEach((b) => b.addEventListener("click", () => applyLanguage(b.dataset.lang)));
+
+      // Main Tabs & Toolkit Tabs
       document.querySelectorAll(".main-tab").forEach((b) => b.addEventListener("click", () => {
         const tab = b.dataset.tab;
         document.querySelectorAll(".tab-panel").forEach((p) => p.classList.remove("active"));
@@ -1005,13 +1215,6 @@
         document.querySelectorAll(".toolkit-panel").forEach((p) => p.classList.remove("active"));
         document.getElementById("tool-" + t).classList.add("active");
         document.querySelectorAll(".tool-tab").forEach((x) => x.className = `tool-tab px-4 py-2 rounded-xl text-sm font-semibold ${x.dataset.tool === t ? "bg-emerald-700 text-white" : "text-stone-600 hover:bg-stone-100"}`);
-      }));
-
-      document.querySelectorAll(".lang-btn").forEach((b) => b.addEventListener("click", () => {
-        state.lang = b.dataset.lang;
-        document.querySelectorAll("[data-i18n]").forEach((el) => { if (I18N[state.lang][el.dataset.i18n]) el.textContent = I18N[state.lang][el.dataset.i18n]; });
-        document.querySelectorAll(".lang-btn").forEach((x) => x.className = `lang-btn px-2.5 py-1 text-xs font-semibold rounded-md ${x.dataset.lang === state.lang ? "bg-white text-emerald-800 shadow-sm" : "text-stone-600"}`);
-        renderAdvisory();
       }));
 
       document.getElementById("cropSelect").addEventListener("change", (e) => { state.crop = e.target.value; state.aiAdviceOverride = null; renderAdvisory(); });
@@ -1059,7 +1262,6 @@
         document.querySelector('[data-tab="chat"]').click();
       });
 
-      // Trader List: Switch chat, Quick Call, or Quick Map
       document.getElementById("traderList").addEventListener("click", (e) => {
         const quickMap = e.target.closest(".quick-map-btn");
         if (quickMap) {
@@ -1078,7 +1280,6 @@
         state.activeConvId = b.dataset.convId; renderChat();
       });
 
-      // Map Modal triggers & controls
       const openActiveTraderMap = () => {
         const conv = state.conversations.find((c) => c.id === state.activeConvId);
         if (conv) openMapModal({ title: conv.name, subtitle: `${conv.location} • ${conv.hours}`, address: conv.address, lat: conv.lat, lng: conv.lng });
@@ -1109,7 +1310,6 @@
       });
       document.getElementById("shareLocationBtn").addEventListener("click", shareFarmerLocationInChat);
 
-      // Call buttons in Chat Header & Modal
       document.getElementById("voiceCallBtn").addEventListener("click", () => startCall(state.activeConvId, "voice", "outgoing"));
       document.getElementById("videoCallBtn").addEventListener("click", () => startCall(state.activeConvId, "video", "outgoing"));
       document.getElementById("simulateIncomingCallBtn").addEventListener("click", () => startCall(state.activeConvId, "voice", "incoming"));
@@ -1140,7 +1340,6 @@
         updateCallUI();
       });
 
-      // Chat Feed interactions (Location pins, Call back, Offers)
       document.getElementById("chatMessages").addEventListener("click", (e) => {
         const pinBtn = e.target.closest(".open-pin-btn");
         if (pinBtn) {
@@ -1217,7 +1416,18 @@
         eq.booked = !eq.booked; renderTractors(); showToast(eq.booked ? `Booked ${eq.name}!` : "Booking cancelled.");
       });
 
-      lucide.createIcons(); renderAdvisory(); renderChat(); renderSpraySafe(); renderTractors();
+      // Restore active session if user already logged in during this browser session
+      lucide.createIcons();
+      const savedUser = sessionStorage.getItem("mpw_user");
+      if (savedUser) {
+        try {
+          const parsed = JSON.parse(savedUser);
+          if (parsed && parsed.username) {
+            enterApp(parsed.username, true);
+            return;
+          }
+        } catch {}
+      }
     });
   </script>
 </body>
