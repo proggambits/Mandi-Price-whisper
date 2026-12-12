@@ -1,6 +1,0 @@
-[
-  { "name": "Shivamogga APMC", "distanceKm": 0,   "prices": { "Tomato": 2140, "Onion": 2020, "Arecanut": 51400, "Paddy": 2220 } },
-  { "name": "Davanagere APMC", "distanceKm": 90,  "prices": { "Tomato": 2380, "Onion": 2150, "Arecanut": 51900, "Paddy": 2240 } },
-  { "name": "Hubballi APMC",   "distanceKm": 160, "prices": { "Tomato": 2560, "Onion": 2300, "Arecanut": 52300, "Paddy": 2260 } },
-  { "name": "Bengaluru Yeshwanthpur", "distanceKm": 270, "prices": { "Tomato": 2900, "Onion": 2400, "Arecanut": 52800, "Paddy": 2290 } }
-]
