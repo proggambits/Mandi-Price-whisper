@@ -4,6 +4,7 @@ const cors = require("cors");
 const fs = require("fs");
 const os = require("os");
 const path = require("path");
+const crypto = require("crypto");
 const aiRoutes = require("./routes/ai");
 const agmarknetRoutes = require("./routes/agmarknet");
 
@@ -17,7 +18,37 @@ const DB_PATH = process.env.VERCEL
   : path.join(__dirname, "db.json");
 const MANDIS = JSON.parse(fs.readFileSync(path.join(__dirname, "data/mandis.json"), "utf-8"));
 
+function hashPassword(password, salt = crypto.randomBytes(16).toString("hex")) {
+  const hash = crypto.scryptSync(password, salt, 64).toString("hex");
+  return `${salt}:${hash}`;
+}
+
+function verifyPassword(password, stored) {
+  const [salt, key] = String(stored || "").split(":");
+  if (!salt || !key) return false;
+  const hash = crypto.scryptSync(password, salt, 64);
+  return crypto.timingSafeEqual(Buffer.from(key, "hex"), hash);
+}
+
 const DEFAULT_DB = {
+  users: [
+    {
+      id: "u1",
+      name: "Ramesh Gowda",
+      role: "farmer",
+      mandi: "Shivamogga APMC",
+      identifier: "ramesh@kisan.in",
+      passwordHash: hashPassword("kisan123")
+    },
+    {
+      id: "u2",
+      name: "Suresh Agro Traders",
+      role: "trader",
+      mandi: "Shivamogga APMC",
+      identifier: "suresh@apmc.in",
+      passwordHash: hashPassword("trader123")
+    }
+  ],
   conversations: [
     {
       id: "tr_suresh",
@@ -45,11 +76,53 @@ const DEFAULT_DB = {
 
 function readDB() {
   if (!fs.existsSync(DB_PATH)) fs.writeFileSync(DB_PATH, JSON.stringify(DEFAULT_DB, null, 2));
-  return JSON.parse(fs.readFileSync(DB_PATH, "utf-8"));
+  const db = JSON.parse(fs.readFileSync(DB_PATH, "utf-8"));
+  if (!Array.isArray(db.users)) {
+    db.users = DEFAULT_DB.users;
+    writeDB(db);
+  }
+  return db;
 }
 function writeDB(d) { fs.writeFileSync(DB_PATH, JSON.stringify(d, null, 2)); }
 
 app.get("/api/health", (req, res) => res.json({ ok: true, gemini: !!process.env.GEMINI_API_KEY }));
+
+// ---- Auth (Register & Login) ----
+app.post("/api/auth/register", (req, res) => {
+  const { name, role = "farmer", mandi = "Shivamogga APMC", identifier, password } = req.body;
+  if (!name || !identifier || !password || String(password).length < 6) {
+    return res.status(400).json({ error: "Name, phone/email, and a 6+ character password are required." });
+  }
+  const db = readDB();
+  const key = String(identifier).trim().toLowerCase();
+  if (db.users.some((u) => u.identifier === key)) {
+    return res.status(409).json({ error: "An account with this phone/email already exists." });
+  }
+  const user = {
+    id: "u_" + Date.now(),
+    name: String(name).trim(),
+    role: role === "trader" ? "trader" : "farmer",
+    mandi: String(mandi),
+    identifier: key,
+    passwordHash: hashPassword(String(password))
+  };
+  db.users.push(user);
+  writeDB(db);
+  const { passwordHash, ...safeUser } = user;
+  res.status(201).json({ user: safeUser });
+});
+
+app.post("/api/auth/login", (req, res) => {
+  const { identifier, password } = req.body;
+  const db = readDB();
+  const key = String(identifier || "").trim().toLowerCase();
+  const user = db.users.find((u) => u.identifier === key);
+  if (!user || !verifyPassword(String(password || ""), user.passwordHash)) {
+    return res.status(401).json({ error: "Invalid phone/email or password." });
+  }
+  const { passwordHash, ...safeUser } = user;
+  res.json({ user: safeUser });
+});
 
 // ---- Chat & offers ----
 app.get("/api/chat", (req, res) => res.json(readDB().conversations));
